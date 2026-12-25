@@ -346,7 +346,7 @@
     // DỮ LIỆU TÙY CHỈNH CỦA BẠN (SỬA TẤT CẢ CHỮ, SỐ, ẢNH, MÀU SẮC TẠI ĐÂY)
     // =========================================================================
     const config = {
-      brandName: "MY WRAPPED 2026",
+      brandName: "HAPPY BIRTHDAY HA THU",
       slideDuration: 6000, // Thời gian tự chuyển mỗi slide (mili-giây, 6000 = 6 giây)
       musicUrl: "https://files.catbox.moe/vfisax.mp3" // Link file .mp3 nhạc nền
     };
@@ -354,33 +354,66 @@
     const wrappedData = [
       {
         subtitle: "Chào mừng đến với",
-        title: "Hành trình 2026 của bạn",
-        stat: "365",
+        title: "ngày đặc biệt của người đặc biệt",
+        stat: "26/12",
         image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
         description: "Một năm đầy màu sắc, những chuyến đi bất ngờ và vô số kỷ niệm đáng nhớ.",
         bgColor: "linear-gradient(135deg, #1db954 0%, #191414 100%)",
         textColor: "#ffffff"
       },
       {
-        subtitle: "Thời gian cống hiến",
-        title: "Bạn đã thực sự cháy hết mình",
-        stat: "1.240h",
+        subtitle: "Thời gian qua cảm ơn cậu rất nhiều",
+        title: "Cậu đã thực sự cháy hết mình",
+        stat: "Nỗ lực",
         image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
-        description: "Đó là tổng số giờ bạn tập trung học tập, làm việc và theo đuổi đam mê trong năm qua.",
+        description: "Đó là những ngày thăng trầm và sự nỗ lực của cậu trong năm qua.",
         bgColor: "linear-gradient(135deg, #ff0080 0%, #7928ca 100%)",
         textColor: "#ffffff"
+      }
+      {
+        type: "quiz",
+        subtitle: "Thử thách #2",
+        title: "Điều ước lớn nhất trong tuổi mới của bạn?",
+        options: [
+          "A. Tiền đầy túi, tim toàn HoaQuynh",
+          "B. Đi du lịch vòng quanh Việt Nam",
+          "C. Đón thêm nhiều em meo meo",
+          "D. Tất cả các ý trên"
+        ],
+        correctIndex: 3, // Đáp án D
+        correctMsg: "Quá chuẩn! Chúc mọi điều ước đều thành hiện thực ✨",
+        wrongMsg: "Chọn D mới trọn vẹn chứ! Chúc cậu có tất cả luôn nha 💖",
+        bgColor: "linear-gradient(135deg, #f7971e 0%, #ffd200 100%)",
+        textColor: "#121212"
       },
       {
         subtitle: "Cột mốc đáng tự hào",
-        title: "Số ly cà phê đã nạp năng lượng",
-        stat: "218",
+        title: "Số ngày chúng mình bên nhau",
+        stat: "763",
         image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80",
-        description: "Những buổi sáng tỉnh táo và những đêm chạy deadline không thể thiếu người bạn này.",
+        description: "Những ngày yêu thương và những ngày hờn dỗi.",
         bgColor: "linear-gradient(135deg, #f7971e 0%, #ffd200 100%)",
         textColor: "#1a1a1a"
       },
+    
       {
-        subtitle: "Bản sắc năm 2026",
+        type: "quiz",
+        subtitle: "Thử thách trí nhớ #2",
+        title: "Ngày HaThu tỏ tình HoaQuynh là ngày bao nhiêu?",
+        options: [
+          "A. 21/10/2024",
+          "B. 6/11/2024",
+          "C. 1/12/2024",
+          "D. 23/11/2024"
+        ],
+        correctIndex: 3, // Đáp án D
+        correctMsg: "Quá chuẩn! Chính hôm đó chứ còn gì nữa✨",
+        wrongMsg: "Sai gòi!! Cậu hông nhớ thiệt hả 😠",
+        bgColor: "linear-gradient(135deg, #f7971e 0%, #ffd200 100%)",
+        textColor: "#121212"
+      },
+      {
+        subtitle: "C",
         title: "Top 1% người không ngại thử thách",
         stat: "#1",
         image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
@@ -389,16 +422,7 @@
         textColor: "#ffffff"
       },
       {
-        subtitle: "Tạm biệt 2026",
-        title: "Sẵn sàng bùng nổ trong năm 2027!",
-        stat: "✨",
-        image: "https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=600&q=80",
-        description: "Cảm ơn bạn vì đã luôn kiên cường và tỏa sáng. Hẹn gặp lại ở những đỉnh cao mới!",
-        bgColor: "linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%)",
-        textColor: "#ffffff",
-        isLast: true
-      }
-    ];
+        
     // =========================================================================
     // PHẦN LOGIC XỬ LÝ (Không cần chỉnh sửa trừ khi muốn thay đổi hiệu ứng)
     // =========================================================================
