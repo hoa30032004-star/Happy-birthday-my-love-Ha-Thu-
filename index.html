@@ -4,114 +4,65 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy Birthday Ha Thu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #0e0e0e; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; user-select: none; }
-    
-    /* Khung chứa dọc chuẩn tỉ lệ Story điện thoại */
-    .story-container {
-      position: relative; width: 100%; max-width: 430px; height: 100vh; max-height: 932px;
-      background: #121212; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-      display: flex; flex-direction: column; transition: background 0.6s ease;
-    }
+    .story-container { position: relative; width: 100%; max-width: 430px; height: 100vh; max-height: 932px; background: #121212; overflow: hidden; display: flex; flex-direction: column; transition: background 0.6s ease; }
     @media (min-width: 450px) { .story-container { height: 90vh; border-radius: 24px; } }
-
-    /* Thanh tiến trình trên cùng */
     .progress-bars { position: absolute; top: 14px; left: 12px; right: 12px; display: flex; gap: 5px; z-index: 30; }
     .progress-segment { flex: 1; height: 3px; background: rgba(255, 255, 255, 0.3); border-radius: 3px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: #fff; transition: width 0.1s linear; }
-
-    /* Header: Tên thương hiệu & Nút nhạc */
     .header { position: absolute; top: 28px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; z-index: 30; }
-    .brand-name { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: 0.95; }
-    .music-btn {
-      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
-      padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px);
-    }
-
-    /* Nội dung chính của Slide */
-    .slide-content {
-      flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 75px 26px 55px; z-index: 20; animation: fadeIn 0.45s ease;
-    }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-
+    .brand-name { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .music-btn { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .slide-content { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 75px 24px 55px; z-index: 20; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     .subtitle { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.85; margin-bottom: 10px; }
-    .title { font-size: 26px; font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
-    .stat { font-size: 54px; font-weight: 900; line-height: 1.1; margin: 8px 0 16px; letter-spacing: -1px; }
-    .slide-image {
-      width: 200px; height: 200px; object-fit: cover; border-radius: 20px; margin: 8px 0 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); border: 2px solid rgba(255, 255, 255, 0.25);
-    }
+    .title { font-size: 25px; font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+    .stat { font-size: 52px; font-weight: 900; line-height: 1.1; margin: 8px 0 16px; letter-spacing: -1px; }
+    .slide-image { width: 195px; height: 195px; object-fit: cover; border-radius: 20px; margin: 8px 0 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.25); }
     .description { font-size: 15px; font-weight: 500; line-height: 1.55; opacity: 0.92; max-width: 330px; }
-
-    /* Giao diện Câu hỏi trắc nghiệm (Quiz) */
-    .quiz-options { width: 100%; display: flex; flex-direction: column; gap: 11px; margin-top: 10px; z-index: 25; }
-    .quiz-btn {
-      width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, 0.4);
-      background: rgba(255, 255, 255, 0.15); color: inherit; font-size: 14px; font-weight: 700;
-      text-align: left; cursor: pointer; transition: all 0.25s ease; backdrop-filter: blur(8px);
-    }
-    .quiz-btn:active { transform: scale(0.98); }
-    .quiz-btn.correct { background: #1db954 !important; border-color: #1db954 !important; color: #ffffff !important; }
-    .quiz-btn.wrong { background: #e91429 !important; border-color: #e91429 !important; color: #ffffff !important; opacity: 0.9; }
-    .quiz-feedback { margin-top: 16px; font-size: 15px; font-weight: 700; min-height: 24px; line-height: 1.4; }
-    .next-quiz-btn, .replay-btn {
-      margin-top: 14px; padding: 12px 26px; border-radius: 24px; border: none; background: #ffffff;
-      color: #121212; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-    }
+    .quiz-options { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 10px; z-index: 25; }
+    .quiz-btn { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); color: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
+    .quiz-btn.correct { background: #1db954 !important; border-color: #1db954 !important; color: #fff !important; }
+    .quiz-btn.wrong { background: #e91429 !important; border-color: #e91429 !important; color: #fff !important; }
+    .quiz-feedback { margin-top: 14px; font-size: 15px; font-weight: 700; min-height: 24px; }
+    .next-quiz-btn, .replay-btn { margin-top: 14px; padding: 12px 26px; border-radius: 24px; border: none; background: #fff; color: #121212; font-weight: 700; font-size: 14px; cursor: pointer; }
     .next-quiz-btn { display: none; }
-
-    /* Vùng chạm chuyển slide trái/phải */
     .nav-zone { position: absolute; top: 75px; bottom: 20px; width: 32%; z-index: 15; }
     .nav-left { left: 0; }
     .nav-right { right: 0; }
-
     .footer-hint { position: absolute; bottom: 16px; width: 100%; text-align: center; font-size: 12px; opacity: 0.65; z-index: 20; pointer-events: none; }
   </style>
 </head>
 <body>
-
   <div class="story-container" id="storyContainer">
     <div class="progress-bars" id="progressBars"></div>
-    
     <div class="header">
       <div class="brand-name" id="brandName">HAPPY BIRTHDAY HA THU</div>
       <button class="music-btn" id="musicBtn">🔇 Bật nhạc</button>
     </div>
-
     <div class="slide-content" id="slideContent"></div>
-
     <div class="nav-zone nav-left" id="navLeft"></div>
     <div class="nav-zone nav-right" id="navRight"></div>
     <div class="footer-hint" id="footerHint">Chạm trái / phải để chuyển trang</div>
   </div>
-
   <audio id="bgMusic" loop preload="auto"></audio>
-
   <script>
-    // =========================================================================
-    // 1. CẤU HÌNH CHUNG (ĐÃ GẮN SẴN TÊN VÀ LINK NHẠC CỦA BẠN)
-    // =========================================================================
     const config = {
       brandName: "HAPPY BIRTHDAY HA THU",
       slideDuration: 6000,
-      musicUrl: "https://files.catbox.moe/vfisax.mp3"
+      musicUrl: "https://catbox.moe"
     };
 
-    // =========================================================================
-    // 2. DANH SÁCH CÁC TRANG (ĐÃ SỬA LỖI VÀ GẮN ĐẦY ĐỦ NỘI DUNG CỦA BẠN)
-    // =========================================================================
     const wrappedData = [
       {
         type: "story",
         subtitle: "Chào mừng đến với",
         title: "Ngày đặc biệt của người đặc biệt",
         stat: "26/12",
-        image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+        image: "https://unsplash.com",
         description: "Một năm đầy màu sắc, những chuyến đi bất ngờ và vô số kỷ niệm đáng nhớ.",
         bgColor: "linear-gradient(135deg, #1db954 0%, #191414 100%)",
         textColor: "#ffffff"
@@ -121,7 +72,7 @@
         subtitle: "Thời gian qua cảm ơn cậu rất nhiều",
         title: "Cậu đã thực sự cháy hết mình",
         stat: "Nỗ lực",
-        image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80",
+        image: "https://unsplash.com",
         description: "Đó là những ngày thăng trầm và sự nỗ lực của cậu trong năm qua.",
         bgColor: "linear-gradient(135deg, #ff0080 0%, #7928ca 100%)",
         textColor: "#ffffff"
@@ -147,7 +98,7 @@
         subtitle: "Cột mốc đáng tự hào",
         title: "Số ngày chúng mình bên nhau",
         stat: "763",
-        image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80",
+        image: "https://unsplash.com",
         description: "Những ngày yêu thương và những ngày hờn dỗi.",
         bgColor: "linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%)",
         textColor: "#ffffff"
@@ -173,7 +124,7 @@
         subtitle: "Gửi đến HaThu",
         title: "Top 1% người tuyệt vời nhất",
         stat: "#1",
-        image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+        image: "https://unsplash.com",
         description: "Chúc mừng sinh nhật cậu! Mong tuổi mới của cậu luôn rực rỡ, bình an và mãi đồng hành cùng HoaQuynh nhé!",
         bgColor: "linear-gradient(135deg, #00c6ff 0%, #0072ff 100%)",
         textColor: "#ffffff",
@@ -181,26 +132,52 @@
       }
     ];
 
-    // =========================================================================
-    // 3. PHẦN XỬ LÝ HỆ THỐNG (KHÔNG CẦN SỬA PHẦN NÀY)
-    // =========================================================================
-    let currentIndex = 0;
-    let progressInterval = null;
-    let isPlaying = false;
-
+    let currentIndex = 0, progressInterval = null, isPlaying = false;
     const container = document.getElementById("storyContainer");
     const progressBars = document.getElementById("progressBars");
     const slideContent = document.getElementById("slideContent");
-    const brandNameEl = document.getElementById("brandName");
     const musicBtn = document.getElementById("musicBtn");
     const bgMusic = document.getElementById("bgMusic");
     const footerHint = document.getElementById("footerHint");
 
-    brandNameEl.textContent = config.brandName;
+    document.getElementById("brandName").textContent = config.brandName;
     bgMusic.src = config.musicUrl;
 
-    musicBtn.addEventListener("click", (e) => {
+    musicBtn.onclick = function(e) {
       e.stopPropagation();
-      if (isPlaying) {
-        bgMusic.pause();
+      if (isPlaying) { bgMusic.pause(); musicBtn.textContent = "🔇 Bật nhạc"; }
+      else { bgMusic.play().catch(function(){}); musicBtn.textContent = "🔊 Đang phát"; }
+      isPlaying = !isPlaying;
+    };
 
+    function initProgressBars() {
+      progressBars.innerHTML = "";
+      for (let i = 0; i < wrappedData.length; i++) {
+        progressBars.innerHTML += '<div class="progress-segment"><div class="progress-fill" id="fill-' + i + '"></div></div>';
+      }
+    }
+
+    function renderSlide(index) {
+      clearInterval(progressInterval);
+      const data = wrappedData[index];
+      container.style.background = data.bgColor;
+      container.style.color = data.textColor;
+
+      for (let i = 0; i < wrappedData.length; i++) {
+        document.getElementById("fill-" + i).style.width = i < index ? "100%" : "0%";
+      }
+
+      if (data.type === "quiz") {
+        footerHint.textContent = "Hãy chọn một đáp án bên trên";
+        let optsHtml = "";
+        for (let i = 0; i < data.options.length; i++) {
+          optsHtml += '<button class="quiz-btn" onclick="handleAnswer(' + i + ', this)">' + data.options[i] + '</button>';
+        }
+        slideContent.innerHTML =
+          '<div class="subtitle">' + data.subtitle + '</div>' +
+          '<div class="title">' + data.title + '</div>' +
+          '<div class="quiz-options">' + optsHtml + '</div>' +
+          '<div class="quiz-feedback" id="quizFeedback"></div>' +
+          '<button class="next-quiz-btn" id="nextQuizBtn" onclick="nextSlide()">Tiếp tục ➔</button>';
+        document.getElementById("fill-" + index).style.width = "50%";
+      } else {
