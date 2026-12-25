@@ -118,6 +118,26 @@
       },
       {
         type: "story",
+        subtitle: "Kỷ niệm đáng nhớ",
+        title: "Chuyến đi đầu tiên của hai đứa",
+        stat: "Hà Giang",
+        image: "https://files.catbox.moe/6yz2wx.jpeg",
+        description: "Thời tiết giá băng và 2 trái tim cháy bỏng.",
+        bgColor: "linear-gradient(135deg, #ee0979 0%, #ff6a00 100%)",
+        textColor: "#ffffff"
+      },
+      {
+        type: "story",
+        subtitle: "Những em meo meo của chúng mình",
+        title: "Cùng chăm sóc những em quỷ thúi",
+        stat: "Mú Mí Sứt Đậu",
+        image: "https://files.catbox.moe/hu9a4w.jpeg",
+        description: "Cảm ơn vì đã yêu thương Mú Mí, cảm ơn vì đã mang Sứt Đậu đến với tớ.",
+        bgColor: "linear-gradient(135deg, #ee0979 0%, #ff6a00 100%)",
+        textColor: "#ffffff"
+      },
+      {
+        type: "story",
         subtitle: "Gửi đến HaThu",
         title: "Top 1% người tuyệt vời nhất",
         stat: "#1",
@@ -220,12 +240,12 @@
       document.getElementById("nextQuizBtn").style.display = "inline-block";
     }
 
-        function nextSlide() {
+            function nextSlide() {
       if (currentIndex < wrappedData.length - 1) {
         currentIndex++;
         renderSlide(currentIndex);
       } else {
-        currentIndex = 0; // Đang ở trang cuối bấm phải sẽ quay về trang đầu
+        currentIndex = 0;
         renderSlide(0);
       }
     }
@@ -235,7 +255,7 @@
         currentIndex--;
         renderSlide(currentIndex);
       } else {
-        renderSlide(0); // Đang ở trang đầu bấm trái sẽ chạy lại từ đầu trang đó
+        renderSlide(0);
       }
     }
 
@@ -244,7 +264,6 @@
       renderSlide(0);
     }
 
-    // Cho phép bấm trái / phải chuyển trang ngay lập tức ở MỌI trang
     document.getElementById("navRight").onclick = nextSlide;
     document.getElementById("navLeft").onclick = prevSlide;
 
