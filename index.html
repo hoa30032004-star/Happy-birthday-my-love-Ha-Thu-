@@ -4,14 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy Birthday Ha Thu</title>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #0e0e0e; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; user-select: none; }
     .story-container { position: relative; width: 100%; max-width: 430px; height: 100vh; max-height: 932px; background: #121212; overflow: hidden; display: flex; flex-direction: column; transition: background 0.6s ease; }
-    @media (min-width: 450px) { .story-container { height: 90vh; border-radius: 24px; } }
     .progress-bars { position: absolute; top: 14px; left: 12px; right: 12px; display: flex; gap: 5px; z-index: 30; }
-    .progress-segment { flex: 1; height: 3px; background: rgba(255, 255, 255, 0.3); border-radius: 3px; overflow: hidden; }
+    .progress-segment { flex: 1; height: 3px; background: rgba(255,255,255,0.3); border-radius: 3px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: #fff; transition: width 0.1s linear; }
     .header { position: absolute; top: 28px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; z-index: 30; }
     .brand-name { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
@@ -53,9 +51,8 @@
     const config = {
       brandName: "HAPPY BIRTHDAY HA THU",
       slideDuration: 6000,
-      musicUrl: "https://catbox.moe"
+      musicUrl: "https://files.catbox.moe/vfisax.mp3"
     };
-
     const wrappedData = [
       {
         type: "story",
@@ -153,7 +150,13 @@
     function initProgressBars() {
       progressBars.innerHTML = "";
       for (let i = 0; i < wrappedData.length; i++) {
-        progressBars.innerHTML += '<div class="progress-segment"><div class="progress-fill" id="fill-' + i + '"></div></div>';
+        const seg = document.createElement("div");
+        seg.className = "progress-segment";
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.id = "fill-" + i;
+        seg.appendChild(fill);
+        progressBars.appendChild(seg);
       }
     }
 
@@ -162,6 +165,7 @@
       const data = wrappedData[index];
       container.style.background = data.bgColor;
       container.style.color = data.textColor;
+      slideContent.innerHTML = "";
 
       for (let i = 0; i < wrappedData.length; i++) {
         document.getElementById("fill-" + i).style.width = i < index ? "100%" : "0%";
@@ -169,15 +173,61 @@
 
       if (data.type === "quiz") {
         footerHint.textContent = "Hãy chọn một đáp án bên trên";
-        let optsHtml = "";
-        for (let i = 0; i < data.options.length; i++) {
-          optsHtml += '<button class="quiz-btn" onclick="handleAnswer(' + i + ', this)">' + data.options[i] + '</button>';
-        }
-        slideContent.innerHTML =
-          '<div class="subtitle">' + data.subtitle + '</div>' +
-          '<div class="title">' + data.title + '</div>' +
-          '<div class="quiz-options">' + optsHtml + '</div>' +
-          '<div class="quiz-feedback" id="quizFeedback"></div>' +
-          '<button class="next-quiz-btn" id="nextQuizBtn" onclick="nextSlide()">Tiếp tục ➔</button>';
+        const sub = document.createElement("div"); sub.className = "subtitle"; sub.textContent = data.subtitle;
+        const tit = document.createElement("div"); tit.className = "title"; tit.textContent = data.title;
+        const optBox = document.createElement("div"); optBox.className = "quiz-options";
+        data.options.forEach(function(opt, i) {
+          const b = document.createElement("button");
+          b.className = "quiz-btn"; b.textContent = opt;
+          b.onclick = function() { handleAnswer(i, b); };
+          optBox.appendChild(b);
+        });
+        const fb = document.createElement("div"); fb.className = "quiz-feedback"; fb.id = "quizFeedback";
+        const nxt = document.createElement("button"); nxt.className = "next-quiz-btn"; nxt.id = "nextQuizBtn"; nxt.textContent = "Tiếp tục ➔";
+        nxt.onclick = nextSlide;
+        slideContent.append(sub, tit, optBox, fb, nxt);
         document.getElementById("fill-" + index).style.width = "50%";
       } else {
+        footerHint.textContent = "Chạm trái / phải để chuyển trang";
+        const sub = document.createElement("div"); sub.className = "subtitle"; sub.textContent = data.subtitle;
+        const tit = document.createElement("div"); tit.className = "title"; tit.textContent = data.title;
+        slideContent.append(sub, tit);
+        if (data.stat) { const st = document.createElement("div"); st.className = "stat"; st.textContent = data.stat; slideContent.appendChild(st); }
+        if (data.image) { const im = document.createElement("img"); im.className = "slide-image"; im.src = data.image; slideContent.appendChild(im); }
+        const desc = document.createElement("div"); desc.className = "description"; desc.textContent = data.description; slideContent.appendChild(desc);
+        if (data.isLast) { const rp = document.createElement("button"); rp.className = "replay-btn"; rp.textContent = "Xem lại từ đầu ↻"; rp.onclick = restartStory; slideContent.appendChild(rp); }
+
+        let elapsed = 0;
+        const fill = document.getElementById("fill-" + index);
+        progressInterval = setInterval(function() {
+          elapsed += 50;
+          fill.style.width = Math.min((elapsed / config.slideDuration) * 100, 100) + "%";
+          if (elapsed >= config.slideDuration) {
+            if (currentIndex < wrappedData.length - 1) nextSlide();
+            else clearInterval(progressInterval);
+          }
+        }, 50);
+      }
+    }
+
+    function handleAnswer(sel, btn) {
+      const data = wrappedData[currentIndex];
+      const btns = document.querySelectorAll(".quiz-btn");
+      btns.forEach(function(b, i) { b.disabled = true; if (i === data.correctIndex) b.classList.add("correct"); });
+      if (sel === data.correctIndex) { document.getElementById("quizFeedback").textContent = data.correctMsg; }
+      else { btn.classList.add("wrong"); document.getElementById("quizFeedback").textContent = data.wrongMsg; }
+      document.getElementById("fill-" + currentIndex).style.width = "100%";
+      document.getElementById("nextQuizBtn").style.display = "inline-block";
+    }
+
+    function nextSlide() { if (currentIndex < wrappedData.length - 1) { currentIndex++; renderSlide(currentIndex); } }
+    function restartStory() { currentIndex = 0; renderSlide(0); }
+
+    document.getElementById("navRight").onclick = function() { if (wrappedData[currentIndex].type !== "quiz") nextSlide(); };
+    document.getElementById("navLeft").onclick = function() { if (currentIndex > 0) { currentIndex--; renderSlide(currentIndex); } };
+
+    initProgressBars();
+    renderSlide(0);
+  </script>
+</body>
+</html>
