@@ -329,7 +329,121 @@
 
     document.getElementById("navRight").onclick = nextSlide;
     document.getElementById("navLeft").onclick = prevSlide;
+    const prevRenderForFlip = renderSlide;
+    renderSlide = function(index) {
+      prevRenderForFlip(index);
+      const data = wrappedData[index];
+      if (data.type === "flip3") {
+        clearInterval(progressInterval);
+        footerHint.textContent = "Chạm vào từng khung ở giữa để lật ảnh";
+        let cardsHtml = "";
+        data.cards.forEach(function(c) {
+          cardsHtml +=
+            '<div class="flip-card" onclick="this.classList.toggle(\'flipped\')">' +
+              '<div class="flip-face flip-front">' +
+                '<div class="flip-front-title">' + c.label + '</div>' +
+                '<div class="flip-front-hint">' + (c.hint || "👆 Ấn để lật ảnh") + '</div>' +
+              '</div>' +
+              '<div class="flip-face flip-back">' +
+                '<img src="' + c.image + '" alt="memory">' +
+                (c.caption ? '<div class="flip-back-caption">' + c.caption + '</div>' : '') +
+              '</div>' +
+            '</div>';
+        });
 
+        slideContent.innerHTML =
+          '<div class="subtitle">' + data.subtitle + '</div>' +
+          '<div class="title">' + data.title + '</div>' +
+          '<div class="flip-list">' + cardsHtml + '</div>';
+        document.getElementById("fill-" + index).style.width = "100%";
+      }
+    };
+
+    const oldRenderSlide = renderSlide;
+    renderSlide = function(index) {
+      oldRenderSlide(index);
+      const data = wrappedData[index];
+      if (data.type === "cake") {
+        clearInterval(progressInterval);
+        footerHint.textContent = "Nhắm mắt ước và bấm nút bên dưới";
+        slideContent.innerHTML =
+          '<div class="subtitle">' + data.subtitle + '</div>' +
+          '<div class="title">' + data.title + '</div>' +
+          '<div class="cake-box">' +
+            '<div class="smoke" id="candleSmoke">💨</div>' +
+            '<div class="flame" id="candleFlame">🔥</div>' +
+            '<div class="cake-emoji">🎂</div>' +
+          '</div>' +
+          '<button class="blow-btn" id="blowBtn" onclick="blowCandle()">🌬️ Chạm để thổi nến</button>' +
+          '<div class="description" id="wishMsg" style="margin-top:16px; font-weight:700; font-size:16px;"></div>' +
+          (data.isLast ? '<button class="replay-btn" id="cakeReplay" style="display:none;" onclick="restartStory()">Xem lại từ đầu ↻</button>' : '');
+        document.getElementById("fill-" + index).style.width = "50%";
+      }
+    };
+
+    function blowCandle() {
+      const data = wrappedData[currentIndex];
+      document.getElementById("candleFlame").classList.add("out");
+      document.getElementById("candleSmoke").classList.add("rise");
+      document.getElementById("blowBtn").style.display = "none";
+      document.getElementById("wishMsg").textContent = data.wishDoneText;
+      document.getElementById("fill-" + currentIndex).style.width = "100%";
+      const rp = document.getElementById("cakeReplay");
+      if (rp) rp.style.display = "inline-block";
+      launchFireworks();
+    }
+
+    function launchFireworks() {
+      const canvas = document.getElementById("fireworksCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      const particles = [];
+      const colors = ["#ff0055", "#ffdd00", "#00ffaa", "#00ccff", "#ff66ff", "#ffffff"];
+
+      function createBurst(x, y) {
+        for (let i = 0; i < 45; i++) {
+          const angle = (Math.PI * 2 * i) / 45;
+          const speed = Math.random() * 4.5 + 1.5;
+          particles.push({
+            x: x, y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      createBurst(canvas.width * 0.5, canvas.height * 0.32);
+      setTimeout(function() { createBurst(canvas.width * 0.25, canvas.height * 0.25); }, 350);
+      setTimeout(function() { createBurst(canvas.width * 0.75, canvas.height * 0.28); }, 700);
+      setTimeout(function() { createBurst(canvas.width * 0.35, canvas.height * 0.42); }, 1100);
+      setTimeout(function() { createBurst(canvas.width * 0.65, canvas.height * 0.22); }, 1450);
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= 0.015;
+          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        frame++;
+        if (particles.length > 0 || frame < 120) requestAnimationFrame(animate);
+      }
+      animate();
+    }
 
     initProgressBars();
     renderSlide(0);
